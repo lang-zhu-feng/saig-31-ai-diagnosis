@@ -1,0 +1,10 @@
+第 31 题　企业 AI 转型快速诊断
+已登录顾问录入制造厂交班难点和十项答复，比较三项后改选报修受理，下载 V1，刷新访谈簿再次打开相同报告。
+素材为本机隔离库、非敏感自拟输入、Edge 连续操作录屏。登录完成才开始抓帧，未录入密码、邀请凭据、调试工具或其他项目。时长 46.90 秒，1280×720，10 fps，469 帧，H.264 yuv420p，无声。已用 FFmpeg 完整解码。
+
+剪辑参考
+00–21 秒　app.js 的 startVisit、draw 和 submit 逐条记录，validation.js 检查工作量、工期和预算。base.js 的 api 经 server.cjs 的 POST /api 发起 create、answer。business.cjs 的 questions 生成追问，sessions 持久化答案和修订号。
+21–30 秒　app.js 的 comparisons 比较并改选，show 发起 report。business.cjs 的 tasks 计算工期和费用，render 生成 HTML，reports 存原始快照。纸本报修受理 5–9 工作日，按每人日 1200 元测算为 6000–10800 元。
+30–47 秒　show 内的 down 触发 download 并计数，刷新后 list、visit、show 通过 list、get、open 取回 V1。storage.cjs 使用 node:sqlite。实查本次 reports 为 v=1、choice=1（第二项）、rate=1200、revision=10、downloads=1。
+
+关联实现另见 desk.js 的 boot、loginView 和 renderPilot，pilot.cjs 的 people、logins、pilots、events、sheet_exports，以及 relay.js、relay.cjs 的 relays。账号登录、接力邀请与企业反馈另有自动化证据，不在此段镜头中。
